@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VASETO | واسه تو</title>
+<script>
+(function () {
+  var KEY = 'vaseto-lang';
+  var TITLES = { fa: 'VASETO | واسه تو', en: 'VASETO | For You' };
+  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function apply(lang) {
+    if (lang !== 'en') lang = 'fa';
+    var html = document.documentElement;
+    html.lang = lang;
+    html.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.title = TITLES[lang];
+    return lang;
+  }
+  apply(saved());
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-lang-toggle]');
+    if (!btn) return;
+    e.preventDefault();
+    var next = apply(document.documentElement.lang === 'en' ? 'fa' : 'en');
+    try { localStorage.setItem(KEY, next); } catch (err) {}
+  });
+})();
+</script>
 <script src="./runtime/react.js"></script>
 <script src="./runtime/react-dom.js"></script>
 <script src="./runtime/support.js"></script>
@@ -11,25 +34,32 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F4EDE0}
 a{color:#3E4A2F}a:hover{color:#2A3320}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
+html[lang="en"] .l-fa,html:not([lang="en"]) .l-en{display:none!important}
+html[lang="en"] .vaseto-root{font-family:'Montserrat','Vazirmatn',sans-serif!important}
+.lang-toggle{font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:transparent;color:#3E4A2F;border:1.5px solid #C8A96B;border-radius:999px;padding:7px 16px;line-height:1.4}
+.lang-toggle:hover{background:#EDE3D0}
+.lang-toggle .l-en{font-family:'Vazirmatn',sans-serif}
+.lang-toggle .l-fa{font-family:'Montserrat',sans-serif}
 </style>
 </helmet>
-<div dir="rtl" style="background: #F4EDE0; color: #2F3824; font-family: 'Vazirmatn', sans-serif; line-height: 1.7">
+<div class="vaseto-root" style="background: #F4EDE0; color: #2F3824; font-family: 'Vazirmatn', sans-serif; line-height: 1.7">
 
 <header style="background: #F4EDE0; border-bottom: 1px solid #E3D8C3">
 <nav style="max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" dir="ltr" style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 6px; text-decoration: none; color: #3E4A2F">VASETO</a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; font-weight: 500">
-<a href="#services" style="text-decoration: none">خدمات</a>
-<a href="#how" style="text-decoration: none">نحوه سفارش</a>
-<a href="#why" style="text-decoration: none">چرا ما</a>
-<a href="#faq" style="text-decoration: none">سؤالات</a>
-<a href="#contact" style="text-decoration: none; background: #3E4A2F; color: #F4EDE0; padding: 10px 22px; border-radius: 999px; font-weight: 700">ثبت سفارش</a>
+<a href="#services" style="text-decoration: none"><span class="l-fa" lang="fa">خدمات</span><span class="l-en" lang="en">Services</span></a>
+<a href="#how" style="text-decoration: none"><span class="l-fa" lang="fa">نحوه سفارش</span><span class="l-en" lang="en">How it works</span></a>
+<a href="#why" style="text-decoration: none"><span class="l-fa" lang="fa">چرا ما</span><span class="l-en" lang="en">Why us</span></a>
+<a href="#faq" style="text-decoration: none"><span class="l-fa" lang="fa">سؤالات</span><span class="l-en" lang="en">FAQ</span></a>
+<button type="button" class="lang-toggle" data-lang-toggle aria-label="Change language / تغییر زبان"><span class="l-fa">English</span><span class="l-en">فارسی</span></button>
+<a href="#contact" style="text-decoration: none; background: #3E4A2F; color: #F4EDE0; padding: 10px 22px; border-radius: 999px; font-weight: 700"><span class="l-fa" lang="fa">ثبت سفارش</span><span class="l-en" lang="en">Order now</span></a>
 </div>
 </nav>
 </header>
@@ -38,12 +68,12 @@ details summary::-webkit-details-marker{display:none}
 <svg aria-hidden="true" width="700" height="700" viewBox="0 0 700 700" style="position: absolute; left: -220px; top: -220px; opacity: 0.12"><circle cx="350" cy="350" r="340" fill="none" stroke="#C8A96B" stroke-width="2"></circle><circle cx="350" cy="350" r="270" fill="none" stroke="#C8A96B" stroke-width="2"></circle></svg>
 <div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 104px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; position: relative">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<span style="font-size: 18px; font-weight: 500; color: #C8A96B">واسه تو، با عشق</span>
-<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1.35">تو دوری،<br>ما در شیراز کنار عزیزانت هستیم.</h1>
-<p style="margin: 0; font-size: 20px; color: #E9DFCB; max-width: 560px">خرید، هدیه، خدمات پزشکی، امور اداری و رسیدگی به خونه؛ کارهای خانواده‌ات رو از طرف تو، با دقت و شفافیت انجام می‌دیم.</p>
+<span style="font-size: 18px; font-weight: 500; color: #C8A96B"><span class="l-fa" lang="fa">واسه تو، با عشق</span><span class="l-en" lang="en">For you, with love</span></span>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1.35"><span class="l-fa" lang="fa">تو دوری،<br>ما در شیراز کنار عزیزانت هستیم.</span><span class="l-en" lang="en">You’re far away,<br>we’re right beside your loved ones in Shiraz.</span></h1>
+<p style="margin: 0; font-size: 20px; color: #E9DFCB; max-width: 560px"><span class="l-fa" lang="fa">خرید، هدیه، خدمات پزشکی، امور اداری و رسیدگی به خونه؛ کارهای خانواده‌ات رو از طرف تو، با دقت و شفافیت انجام می‌دیم.</span><span class="l-en" lang="en">Shopping, gifts, medical care, paperwork and looking after the home: we take care of your family’s errands on your behalf, carefully and transparently.</span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
-<a href="#contact" style="background: #F4EDE0; color: #3E4A2F; padding: 14px 32px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none">ثبت سفارش</a>
-<a href="#services" style="border: 2px solid #C8A96B; color: #F4EDE0; padding: 12px 30px; border-radius: 999px; font-weight: 600; font-size: 18px; text-decoration: none">خدمات ما</a>
+<a href="#contact" style="background: #F4EDE0; color: #3E4A2F; padding: 14px 32px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none"><span class="l-fa" lang="fa">ثبت سفارش</span><span class="l-en" lang="en">Order now</span></a>
+<a href="#services" style="border: 2px solid #C8A96B; color: #F4EDE0; padding: 12px 30px; border-radius: 999px; font-weight: 600; font-size: 18px; text-decoration: none"><span class="l-fa" lang="fa">خدمات ما</span><span class="l-en" lang="en">Our services</span></a>
 </div>
 </div>
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; gap: 12px">
@@ -58,39 +88,39 @@ details summary::-webkit-details-marker{display:none}
 <section id="services" style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px">
 <div style="width: 80px; height: 4px; background: #B08D57"></div>
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F">چه کارهایی انجام می‌دیم؟</h2>
-<p style="margin: 0; font-size: 18px; color: #4A5338">فعلاً در شیراز، با تیم محلی خودمون.</p>
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F"><span class="l-fa" lang="fa">چه کارهایی انجام می‌دیم؟</span><span class="l-en" lang="en">What we do</span></h2>
+<p style="margin: 0; font-size: 18px; color: #4A5338"><span class="l-fa" lang="fa">فعلاً در شیراز، با تیم محلی خودمون.</span><span class="l-en" lang="en">Currently in Shiraz, with our own local team.</span></p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px">
 <div style="background: #FBF8F1; border: 1px solid #E3D8C3; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#3E4A2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16 H38 L35 40 H13 Z"></path><path d="M18 16 V12 a6 6 0 0 1 12 0 V16"></path></svg>
-<h3 style="margin: 0; font-size: 21px; color: #3E4A2F">خرید از طرف شما</h3>
-<p style="margin: 0; font-size: 16px; color: #4A5338">مایحتاج روزمره، پوشاک، لوازم خانگی و دیجیتال، تحویل درِ خونه‌ی عزیزانت.</p>
+<h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">خرید از طرف شما</span><span class="l-en" lang="en">Shopping on your behalf</span></h3>
+<p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">مایحتاج روزمره، پوشاک، لوازم خانگی و دیجیتال، تحویل درِ خونه‌ی عزیزانت.</span><span class="l-en" lang="en">Everyday essentials, clothing, home appliances and electronics, delivered to your loved ones’ door.</span></p>
 </div>
 <div style="background: #FBF8F1; border: 1px solid #E3D8C3; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#3E4A2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="18" width="32" height="22" rx="2"></rect><path d="M6 18 H42 M24 18 V40"></path><path d="M24 18 C20 10 13 11 14 15 C15 18 24 18 24 18 C24 18 33 18 34 15 C35 11 28 10 24 18"></path></svg>
-<h3 style="margin: 0; font-size: 21px; color: #3E4A2F">هدیه و سورپرایز</h3>
-<p style="margin: 0; font-size: 16px; color: #4A5338">گل، کیک و هدیه با کارت و متن خودت، برای تولد، سالگرد و مناسبت‌ها.</p>
+<h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">هدیه و سورپرایز</span><span class="l-en" lang="en">Gifts and surprises</span></h3>
+<p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">گل، کیک و هدیه با کارت و متن خودت، برای تولد، سالگرد و مناسبت‌ها.</span><span class="l-en" lang="en">Flowers, cakes and gifts with a card in your own words, for birthdays, anniversaries and special occasions.</span></p>
 </div>
 <div style="background: #FBF8F1; border: 1px solid #E3D8C3; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#3E4A2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="9"></rect><path d="M24 15 V33 M15 24 H33"></path></svg>
-<h3 style="margin: 0; font-size: 21px; color: #3E4A2F">خدمات پزشکی</h3>
-<p style="margin: 0; font-size: 16px; color: #4A5338">هماهنگی نوبت دکتر و آزمایشگاه، خرید دارو با نسخه‌ی معتبر و همراهی در مراجعه‌ها.</p>
+<h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">خدمات پزشکی</span><span class="l-en" lang="en">Medical support</span></h3>
+<p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">هماهنگی نوبت دکتر و آزمایشگاه، خرید دارو با نسخه‌ی معتبر و همراهی در مراجعه‌ها.</span><span class="l-en" lang="en">Booking doctor and lab appointments, buying medicine with a valid prescription, and going along to appointments.</span></p>
 </div>
 <div style="background: #FBF8F1; border: 1px solid #E3D8C3; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#3E4A2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 H30 L38 14 V42 H14 Z"></path><path d="M30 6 V14 H38"></path><path d="M20 22 H32 M20 29 H32 M20 36 H27"></path></svg>
-<h3 style="margin: 0; font-size: 21px; color: #3E4A2F">امور اداری</h3>
-<p style="margin: 0; font-size: 16px; color: #4A5338">پیگیری امور قابل واگذاری، دریافت و تحویل مدارک با مجوز لازم.</p>
+<h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">امور اداری</span><span class="l-en" lang="en">Paperwork and admin</span></h3>
+<p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">پیگیری امور قابل واگذاری، دریافت و تحویل مدارک با مجوز لازم.</span><span class="l-en" lang="en">Following up on tasks that can be handled on your behalf, and collecting and delivering documents with the required authorization.</span></p>
 </div>
 <div style="background: #FBF8F1; border: 1px solid #E3D8C3; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#3E4A2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 a9 9 0 0 0 -9 12 L8 33 a3.5 3.5 0 0 0 5 5 L26 25 a9 9 0 0 0 12 -9 L32 22 L26 16 L32 10 Z"></path></svg>
-<h3 style="margin: 0; font-size: 21px; color: #3E4A2F">تعمیرات منزل</h3>
-<p style="margin: 0; font-size: 16px; color: #4A5338">هماهنگی تعمیرکار مطمئن برای وسایل خونه و پیگیری تا آخر کار.</p>
+<h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">تعمیرات منزل</span><span class="l-en" lang="en">Home repairs</span></h3>
+<p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">هماهنگی تعمیرکار مطمئن برای وسایل خونه و پیگیری تا آخر کار.</span><span class="l-en" lang="en">Arranging a trusted repair person for household appliances and following up until the job is done.</span></p>
 </div>
 <div style="background: #FBF8F1; border: 1px solid #E3D8C3; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#3E4A2F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L24 9 L40 22 V40 H8 Z"></path><path d="M20 40 V29 H28 V40"></path></svg>
-<h3 style="margin: 0; font-size: 21px; color: #3E4A2F">رسیدگی به ملک</h3>
-<p style="margin: 0; font-size: 16px; color: #4A5338">بازدید، بررسی وضعیت و نظارت بر تعمیرات، با گزارش تصویری برای مالک.</p>
+<h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">رسیدگی به ملک</span><span class="l-en" lang="en">Property care</span></h3>
+<p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">بازدید، بررسی وضعیت و نظارت بر تعمیرات، با گزارش تصویری برای مالک.</span><span class="l-en" lang="en">Visits, condition checks and oversight of repairs, with photo reports for the owner.</span></p>
 </div>
 </div>
 </section>
@@ -99,13 +129,13 @@ details summary::-webkit-details-marker{display:none}
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px">
 <div style="width: 80px; height: 4px; background: #B08D57"></div>
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F">چطور سفارش بدم؟</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F"><span class="l-fa" lang="fa">چطور سفارش بدم؟</span><span class="l-en" lang="en">How do I order?</span></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px">
-<div style="background: #FBF8F1; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #3E4A2F; color: #F4EDE0; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center">۱</span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #3E4A2F">درخواستت رو برامون بفرست</p></div>
-<div style="background: #FBF8F1; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #3E4A2F; color: #F4EDE0; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center">۲</span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #3E4A2F">هزینه و زمان رو دقیق اعلام می‌کنیم</p></div>
-<div style="background: #FBF8F1; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #3E4A2F; color: #F4EDE0; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center">۳</span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #3E4A2F">بعد از تأیید تو، انجامش می‌دیم</p></div>
-<div style="background: #3E4A2F; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #C8A96B; color: #2F3824; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center">۴</span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #F4EDE0">عکس، فاکتور و گزارش کامل برات می‌فرستیم</p></div>
+<div style="background: #FBF8F1; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #3E4A2F; color: #F4EDE0; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center"><span class="l-fa" lang="fa">۱</span><span class="l-en" lang="en">1</span></span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #3E4A2F"><span class="l-fa" lang="fa">درخواستت رو برامون بفرست</span><span class="l-en" lang="en">Send us your request</span></p></div>
+<div style="background: #FBF8F1; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #3E4A2F; color: #F4EDE0; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center"><span class="l-fa" lang="fa">۲</span><span class="l-en" lang="en">2</span></span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #3E4A2F"><span class="l-fa" lang="fa">هزینه و زمان رو دقیق اعلام می‌کنیم</span><span class="l-en" lang="en">We give you the exact cost and timing</span></p></div>
+<div style="background: #FBF8F1; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #3E4A2F; color: #F4EDE0; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center"><span class="l-fa" lang="fa">۳</span><span class="l-en" lang="en">3</span></span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #3E4A2F"><span class="l-fa" lang="fa">بعد از تأیید تو، انجامش می‌دیم</span><span class="l-en" lang="en">Once you approve, we get it done</span></p></div>
+<div style="background: #3E4A2F; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="width: 52px; height: 52px; border-radius: 50%; background: #C8A96B; color: #2F3824; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center"><span class="l-fa" lang="fa">۴</span><span class="l-en" lang="en">4</span></span><p style="margin: 0; font-size: 18px; font-weight: 600; color: #F4EDE0"><span class="l-fa" lang="fa">عکس، فاکتور و گزارش کامل برات می‌فرستیم</span><span class="l-en" lang="en">We send you photos, receipts and a full report</span></p></div>
 </div>
 </div>
 </section>
@@ -113,33 +143,33 @@ details summary::-webkit-details-marker{display:none}
 <section id="why" style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px">
 <div style="width: 80px; height: 4px; background: #B08D57"></div>
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F">چرا VASETO؟</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F"><span class="l-fa" lang="fa">چرا VASETO؟</span><span class="l-en" lang="en">Why VASETO?</span></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 21px; color: #3E4A2F">قیمت شفاف، قبل از شروع</h3><p style="margin: 0; font-size: 16px; color: #4A5338">هیچ کاری بدون تأیید تو شروع نمی‌شه و هزینه‌ها از اول مشخصه.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 21px; color: #3E4A2F">عکس و فاکتور برای هر کار</h3><p style="margin: 0; font-size: 16px; color: #4A5338">بعد از هر سفارش، گزارش کامل می‌گیری؛ از هر جای دنیا که باشی.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 21px; color: #3E4A2F">تیم محلی در شیراز</h3><p style="margin: 0; font-size: 16px; color: #4A5338">شهر رو می‌شناسیم و کارها رو خودمون حضوری پیگیری می‌کنیم.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">قیمت شفاف، قبل از شروع</span><span class="l-en" lang="en">Clear pricing, before we start</span></h3><p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">هیچ کاری بدون تأیید تو شروع نمی‌شه و هزینه‌ها از اول مشخصه.</span><span class="l-en" lang="en">Nothing starts without your approval, and the costs are clear from the outset.</span></p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">عکس و فاکتور برای هر کار</span><span class="l-en" lang="en">Photos and receipts for every task</span></h3><p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">بعد از هر سفارش، گزارش کامل می‌گیری؛ از هر جای دنیا که باشی.</span><span class="l-en" lang="en">After every order you get a full report, wherever you are in the world.</span></p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 21px; color: #3E4A2F"><span class="l-fa" lang="fa">تیم محلی در شیراز</span><span class="l-en" lang="en">A local team in Shiraz</span></h3><p style="margin: 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">شهر رو می‌شناسیم و کارها رو خودمون حضوری پیگیری می‌کنیم.</span><span class="l-en" lang="en">We know the city, and we handle every task in person ourselves.</span></p></div>
 </div>
 </section>
 
 <section id="faq" style="background: #EDE3D0">
 <div style="max-width: 860px; margin: 0 auto; padding: 88px 24px">
-<h2 style="margin: 0 0 32px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F">سؤالات پرتکرار</h2>
+<h2 style="margin: 0 0 32px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; color: #3E4A2F"><span class="l-fa" lang="fa">سؤالات پرتکرار</span><span class="l-en" lang="en">Frequently asked questions</span></h2>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F">فقط شیراز؟</summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338">فعلاً بله، تمرکز ما روی شیرازه.</p></details>
-<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F">پرداخت چطوریه؟</summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338">برای هماهنگی پرداخت، از طریق اینستاگرام با ما در ارتباط باش.</p></details>
-<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F">چقدر طول می‌کشه؟</summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338">قبل از شروع، زمان دقیق هر کار رو اعلام می‌کنیم.</p></details>
-<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F">از کجا مطمئن باشم کار انجام شده؟</summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338">بعد از هر کار، عکس، فاکتور و گزارش کامل برات می‌فرستیم.</p></details>
+<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F"><span class="l-fa" lang="fa">فقط شیراز؟</span><span class="l-en" lang="en">Only Shiraz?</span></summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">فعلاً بله، تمرکز ما روی شیرازه.</span><span class="l-en" lang="en">For now, yes. We’re focused on Shiraz.</span></p></details>
+<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F"><span class="l-fa" lang="fa">پرداخت چطوریه؟</span><span class="l-en" lang="en">How does payment work?</span></summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">برای هماهنگی پرداخت، از طریق اینستاگرام با ما در ارتباط باش.</span><span class="l-en" lang="en">To arrange payment, get in touch with us on Instagram.</span></p></details>
+<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F"><span class="l-fa" lang="fa">چقدر طول می‌کشه؟</span><span class="l-en" lang="en">How long does it take?</span></summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">قبل از شروع، زمان دقیق هر کار رو اعلام می‌کنیم.</span><span class="l-en" lang="en">Before we start, we tell you exactly how long each task will take.</span></p></details>
+<details style="background: #FBF8F1; border-radius: 18px; padding: 20px 26px"><summary style="font-size: 18px; font-weight: 700; color: #3E4A2F"><span class="l-fa" lang="fa">از کجا مطمئن باشم کار انجام شده؟</span><span class="l-en" lang="en">How do I know the job is done?</span></summary><p style="margin: 10px 0 0; font-size: 16px; color: #4A5338"><span class="l-fa" lang="fa">بعد از هر کار، عکس، فاکتور و گزارش کامل برات می‌فرستیم.</span><span class="l-en" lang="en">After every task, we send you photos, receipts and a full report.</span></p></details>
 </div>
 </div>
 </section>
 
 <section id="contact" style="background: #3E4A2F; color: #F4EDE0">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
-<h2 style="margin: 0; font-size: clamp(30px, 4vw, 48px); font-weight: 800">تو فقط بگو چی لازم داری،<br>بقیه‌ش با ما.</h2>
-<p style="margin: 0; font-size: 18px; color: #E9DFCB">درخواستت رو برامون دایرکت اینستاگرام بفرست:</p>
+<h2 style="margin: 0; font-size: clamp(30px, 4vw, 48px); font-weight: 800"><span class="l-fa" lang="fa">تو فقط بگو چی لازم داری،<br>بقیه‌ش با ما.</span><span class="l-en" lang="en">Just tell us what you need,<br>we’ll take care of the rest.</span></h2>
+<p style="margin: 0; font-size: 18px; color: #E9DFCB"><span class="l-fa" lang="fa">درخواستت رو برامون دایرکت اینستاگرام بفرست:</span><span class="l-en" lang="en">Send us your request by Instagram DM:</span></p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px">
-<a href="https://www.instagram.com/vaseto_service/" target="_blank" rel="noopener" style="background: #F4EDE0; color: #3E4A2F; padding: 14px 30px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none">دایرکت اینستاگرام <span dir="ltr">@vaseto_service</span></a>
+<a href="https://www.instagram.com/vaseto_service/" target="_blank" rel="noopener" style="background: #F4EDE0; color: #3E4A2F; padding: 14px 30px; border-radius: 999px; font-weight: 700; font-size: 18px; text-decoration: none"><span class="l-fa" lang="fa">دایرکت اینستاگرام</span><span class="l-en" lang="en">Message us on Instagram</span> <span dir="ltr">@vaseto_service</span></a>
 </div>
 </div>
 </section>
@@ -148,7 +178,7 @@ details summary::-webkit-details-marker{display:none}
 <div style="max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">
 <span dir="ltr" style="font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 5px; color: #F4EDE0">VASETO</span>
 <span dir="ltr" style="font-family: 'Montserrat', sans-serif; color: #C8A96B">Your Love, Our Mission.</span>
-<span>شیراز</span>
+<span><span class="l-fa" lang="fa">شیراز</span><span class="l-en" lang="en">Shiraz</span></span>
 </div>
 </footer>
 </div>
